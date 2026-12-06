@@ -1,0 +1,5 @@
+// desliga a regiao de africa
+docker compose stop db-af
+
+// ligar a regiao de africa
+docker compose start db-af

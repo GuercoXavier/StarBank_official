@@ -1,0 +1,12 @@
+flowchart TB
+  U[Browser / Cliente] -->|HTTPS :8443| G[Nginx Gateway]
+  G --> API[FastAPI · Auth + REST]
+  API -->|TLS| EU[(PostgreSQL EU · EUR)]
+  API -->|TLS| US[(PostgreSQL US · USD)]
+  API -->|TLS| AF[(PostgreSQL AF · MZN)]
+  API -->|TLS| C[(PostgreSQL Coordinator · 2PC)]
+  API -->|JSON REST| L[Legacy Adapter / Node.js]
+  API --> DFS[(Audit JSONL · Volume partilhado)]
+  EU <-->|2PC| US
+  EU <-->|2PC| AF
+  US <-->|2PC| AF
